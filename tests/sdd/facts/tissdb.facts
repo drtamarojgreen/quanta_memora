@@ -1,0 +1,46 @@
+# Quanta Memora TissDB Storage & SQL Loading Facts (SORREL SDD)
+# Each expected value comes from a specification cited on Spec, never from what
+# the code happens to do. Do not change an expectation just to pass.
+Situation: TissDB Embedded SQL Script Storage
+
+Scenario: Loading SQL/templates.sql populates the templates table in TissDB
+Spec: SQL/templates.sql schema and template catalog
+Card: tissdb_load_sql_script
+Is SqlFile = SQL/templates.sql
+Expect TableExists = yes
+Expect TemplateCount = 36
+Expect SddTemplateCount = 16
+
+Scenario: Templates persisted in TissDB survive shutdown and reopen without reloading SQL
+Spec: TissDB WAL durability and TemplateLoader::fromDatabase
+Card: tissdb_persistence_roundtrip
+Is SqlFile = SQL/templates.sql
+Is TemplateKey = sdd/sdd.h
+Is Marker = SDD_CARD
+Expect HasTemplate = yes
+Expect ContainsMarker = yes
+
+Scenario: TissQL category query returns all SDD configuration templates
+Spec: SQL/templates.sql category=sdd
+Card: tissdb_query_category
+Is SqlFile = SQL/templates.sql
+Is Category = sdd
+Is ExpectedKey = sdd/sdd_runner.cpp
+Expect CategoryCount = 16
+Expect HasExpectedKey = yes
+
+Scenario: TissQL category query returns documentation templates
+Spec: SQL/templates.sql category=docs
+Card: tissdb_query_category
+Is SqlFile = SQL/templates.sql
+Is Category = docs
+Is ExpectedKey = README.md
+Expect CategoryCount = 4
+Expect HasExpectedKey = yes
+
+Scenario: Requesting a template key absent from TissDB throws std::out_of_range
+Spec: TemplateLoader::getTemplate error contract
+Card: tissdb_missing_key
+Is SqlFile = SQL/templates.sql
+Is MissingKey = non_existent/template.tpl
+Expect ThrowsOutOfRange = yes

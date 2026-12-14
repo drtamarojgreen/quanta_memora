@@ -1,27 +1,19 @@
 -- =================================================================
--- Schema for storing generated project templates
+-- TissDB Schema for Quanta Memora Project & SDD Templates
+-- Compatible with TissQL (Quanta Tissu / TissDB)
 -- =================================================================
 
--- Drop table if it exists to ensure a clean setup
 DROP TABLE IF EXISTS templates;
 
--- Create the main table for storing template data
-CREATE TABLE templates (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
+CREATE TABLE IF NOT EXISTS templates (
+    template_key TEXT NOT NULL UNIQUE,
     project_name TEXT NOT NULL,
     file_path TEXT NOT NULL,
-    content TEXT NOT NULL,
-    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-    UNIQUE(project_name, file_path)
+    category TEXT NOT NULL,
+    description TEXT,
+    content TEXT NOT NULL
 );
 
--- =================================================================
--- Indexes for performance
--- =================================================================
-
--- Index on project_name for quick lookups of all files for a project
-CREATE INDEX idx_project_name ON templates(project_name);
-
--- =================================================================
--- End of Schema
--- =================================================================
+CREATE INDEX IF NOT EXISTS idx_templates_key ON templates(template_key);
+CREATE INDEX IF NOT EXISTS idx_templates_project ON templates(project_name);
+CREATE INDEX IF NOT EXISTS idx_templates_category ON templates(category);

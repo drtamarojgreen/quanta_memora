@@ -1,0 +1,115 @@
+# Quanta Memora Template Generator & SDD Template Facts (SORREL SDD)
+# Each expected value comes from a specification cited on Spec, never from what
+# the code happens to do. Do not change an expectation just to pass.
+Situation: TissDB-Backed Template Generation & SORREL SDD Scaffolding
+
+Scenario: capitalize uppercases the first letter
+Spec: StringUtils::capitalize
+Card: string_utils_check
+Is Function = capitalize
+Is Input = memora
+Expect Output = Memora
+
+Scenario: toUpper converts ASCII text to uppercase
+Spec: StringUtils::toUpper
+Card: string_utils_check
+Is Function = toUpper
+Is Input = quanta_memora
+Expect Output = QUANTA_MEMORA
+
+Scenario: camelToSnake inserts underscores before uppercase letters
+Spec: StringUtils::camelToSnake
+Card: string_utils_check
+Is Function = camelToSnake
+Is Input = myTestProject
+Expect Output = my_test_project
+
+Scenario: escapeSql doubles single quotes for TissQL safety
+Spec: StringUtils::escapeSql
+Card: string_utils_check
+Is Function = escapeSql
+Is Input = it's ready
+Expect Output = it''s ready
+
+Scenario: Template substitution replaces placeholders queried from TissDB
+Spec: TemplateLoader::getAndSubstitute
+Card: template_substitution_check
+Is SqlFile = SQL/templates.sql
+Is TemplateKey = README.md
+Is Author = Dr. Green
+Is Version = 3.1.4
+Expect ContainsAuthor = yes
+Expect ContainsVersion = yes
+Expect HasUnresolvedPlaceholder = no
+
+Scenario: Console application generation creates full C++ project from TissDB templates
+Spec: README.md console application structure
+Card: generate_console_app
+Is SqlFile = SQL/templates.sql
+Is ProjectName = sdd_console_demo
+Is Version = 2.1.0
+Expect HasMain = yes
+Expect HasHeader = yes
+Expect HasImpl = yes
+Expect HasCMake = yes
+Expect HasReadme = yes
+Expect HasLicense = yes
+Expect HasGitIgnore = yes
+Expect ReadmeContainsVersion = yes
+
+Scenario: Header-only library generation omits the src directory
+Spec: README.md header-only library structure
+Card: generate_header_only_lib
+Is SqlFile = SQL/templates.sql
+Is ProjectName = sdd_header_demo
+Expect HasHeader = yes
+Expect HasSrcDir = no
+
+Scenario: Generating a console project with SORREL SDD tests creates the full SDD suite
+Spec: SDD test configuration template (quanta_glia and quanta_lista conventions)
+Card: generate_sdd_configuration
+Is SqlFile = SQL/templates.sql
+Is ProjectName = sdd_attached_demo
+Is Mode = attached
+Expect HasSddHeader = yes
+Expect HasFactUtils = yes
+Expect HasRunner = yes
+Expect HasCards = yes
+Expect HasProjectFacts = yes
+Expect HasBypassFacts = yes
+Expect HasCheckins = yes
+Expect HasCheckouts = yes
+Expect HasSuiteSh = yes
+Expect HasSuitePs1 = yes
+Expect HasSelftestSh = yes
+Expect HasSelftestPs1 = yes
+Expect CMakeHasSddTarget = yes
+
+Scenario: Generating a standalone SORREL SDD suite creates all SDD configuration artifacts
+Spec: ProjectType::SDD_TEST_SUITE
+Card: generate_sdd_configuration
+Is SqlFile = SQL/templates.sql
+Is ProjectName = sdd_standalone_demo
+Is Mode = standalone
+Expect HasSddHeader = yes
+Expect HasFactUtils = yes
+Expect HasRunner = yes
+Expect HasCards = yes
+Expect HasProjectFacts = yes
+Expect HasBypassFacts = yes
+Expect HasCheckins = yes
+Expect HasCheckouts = yes
+Expect HasSuiteSh = yes
+Expect HasSuitePs1 = yes
+Expect HasSelftestSh = yes
+Expect HasSelftestPs1 = yes
+Expect CMakeHasSddTarget = yes
+
+Scenario: Generated SORREL SDD test configuration compiles and passes its generated facts
+Spec: End-to-end empirical verification of SDD configuration template
+Card: compile_and_run_generated_sdd
+Timeout: 45
+Is SqlFile = SQL/templates.sql
+Is ProjectName = sdd_compiled_demo
+Expect CompileExitCode = 0
+Expect RunExitCode = 0

@@ -1,0 +1,3 @@
+# Quanta Memora SORREL SDD Bypass Review File
+# Format: <card_name> = <explicit reason for temporary bypass>
+# Any entry missing a card name or reason halts the SDD suite with exit code 2.

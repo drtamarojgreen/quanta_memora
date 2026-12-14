@@ -1,0 +1,6 @@
+Situation: Default
+# Environment facts for Quanta Memora SDD Suite
+
+Is project_name = quanta_memora
+Is tissdb_embedded = 1
+Is cpp_standard = 17

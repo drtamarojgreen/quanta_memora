@@ -77,21 +77,48 @@ project_name/
 
 ## Building the Template Generator
 
-### Using G++
+### 1. Install and Load TissDB (from `drtamarojgreen/quanta_tissu`)
+Quanta Memora embeds **TissDB** and stores all project templates (including the SORREL SDD test configuration template) as a TissQL script in `SQL/templates.sql`.
+
+**Cross-Platform (Windows & Linux/macOS — single script via Python 3):**
 ```bash
-g++ -std=c++17 template_generator.cpp -o template_generator
+python scripts/install_tissdb.py --build --load-sql --with-tests
 ```
 
-### Using CMake
-```bash
-mkdir build && cd build
-cmake ..
-make
+**Windows (PowerShell) or Linux/macOS (`pwsh`):**
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts/install_tissdb.ps1 -Build -LoadSql -WithTests
 ```
 
-### Using Visual Studio (Windows)
+**Linux / macOS / WSL / Windows Git Bash:**
 ```bash
-cl /std:c++17 template_generator.cpp
+sh scripts/install_tissdb.sh --build --load-sql --with-tests
+```
+
+### 2. Using CMake
+```bash
+cmake -S . -B build
+cmake --build build --parallel
+cmake --build build --target load_tissdb_templates
+```
+
+### 3. Running Tests (Unit + SORREL SDD)
+```bash
+ctest --test-dir build --output-on-failure
+
+# Or run the SORREL SDD suite (including harness self-test) directly:
+powershell -ExecutionPolicy Bypass -File tests/sdd/run_sdd_suite.ps1
+# Linux / macOS:
+bash tests/sdd/run_sdd_suite.sh
+```
+
+### 4. Generating a Project with SORREL SDD Tests
+```bash
+# Interactive mode (select type 7 for a standalone SORREL SDD suite, or enable SDD on any C++ project):
+./build/template_generator
+
+# Non-interactive CLI example:
+./build/template_generator --non-interactive --name my_app --type console --cmake --sdd
 ```
 
 ## Usage

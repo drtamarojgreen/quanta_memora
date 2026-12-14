@@ -1,0 +1,44 @@
+# Build artifacts and binaries (see memory/development_lessons.txt)
+build/
+bin/
+obj/
+*.o
+*.obj
+*.a
+*.lib
+*.so
+*.dylib
+*.dll
+*.exe
+*.out
+*.pdb
+*.ilk
+
+# Compiled executables in root
+build_all
+template_generator
+memora
+memora_tissdb_loader
+memora_sdd_tests
+run_tests
+test_framework
+thought_record_journal
+mood_emotion_tracker
+cognitive_distortion_identifier
+
+# Installed third-party TissDB checkout & runtime database files
+third_party/tissdb/
+data/tissdb/
+tissdb_data/
+
+# IDE and OS files
+.vscode/
+.vs/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Temporary test outputs
+__pycache__/
+*.pyc
+test_results.csv
